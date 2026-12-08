@@ -5,7 +5,7 @@
 ![الصفحة الرئيسية](theme/mansoob/screenshot.jpg)
 
 - **المعاينة المباشرة:** https://seyofi.github.io/seyofi-mansoob-wordpress/
-- **جرّبه داخل WordPress مع لوحة التحكم:** [افتح في WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/seyofi/seyofi-mansoob-wordpress/main/dev/playground.json) (يعمل داخل متصفحك، ويُمحى ما تغيّره عند إغلاق الصفحة).
+- **جرّبه داخل WordPress مع لوحة التحكم:** [افتح في WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/seyofi/seyofi-mansoob-wordpress/main/dev/playground.json) (يعمل داخل متصفحك، وما تغيّره لا يظهر لغيرك. ادخل «تخصيص» في الشريط العلوي لتعديل النصوص).
 
 ## ماذا فيه
 - مجسم فيلا ثلاثي الأبعاد مرسوم بالكود (WebGL دون مكتبات) يرتفع من مخططه مع التمرير، مع اختيار لون الواجهة.
