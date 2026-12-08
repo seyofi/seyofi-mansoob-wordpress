@@ -1,4 +1,4 @@
-// Motion for the home page. Everything follows the visitor's scroll and pointer, eased every frame.
+// Motion for the whole theme. Everything follows the visitor's scroll and pointer, eased every frame.
 // With "reduce motion" the page stays still and complete.
 (() => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,7 +155,7 @@
         s.rx += (s.y * -7 - s.rx) * k;
         s.ry += (s.x * 9 - s.ry) * k;
         const rest = 1 - s.enter;
-        const fan = innerWidth > 800 ? (i - 1) * 24 : 0;
+        const fan = innerWidth > 800 ? ((i % 3) - 1) * 24 : 0;
         card.style.transform = `translateY(${rest * 90}px) rotateX(${s.rx + rest * 14}deg) rotateY(${s.ry + rest * fan}deg)`;
       });
     });
@@ -173,6 +173,115 @@
         observer.disconnect();
       }, { threshold: 0.2 }).observe(stairs);
     }
+  }
+
+  // 5. Inner pages: the picture at the top drifts behind the title.
+  for (const picture of all('[data-drift]')) {
+    if (still) break;
+    const section = picture.closest('[data-phero]');
+    let at = 0;
+    tasks.push((time, k) => {
+      if (!visible(section)) return;
+      at += (clamp(scrollY / section.offsetHeight) - at) * k;
+      picture.style.transform = `translateY(${at * 90}px) scale(${1.06 + at * 0.08})`;
+    });
+  }
+
+  // 6. Pictures and drawings lean back as they arrive, then follow the pointer.
+  for (const frame of all('[data-tilt]')) {
+    if (still) break;
+    const s = { enter: 0, x: 0, y: 0, rx: 0, ry: 0 };
+    frame.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const box = frame.getBoundingClientRect();
+      s.x = (event.clientX - box.left) / box.width - 0.5;
+      s.y = (event.clientY - box.top) / box.height - 0.5;
+    });
+    frame.addEventListener('pointerleave', () => { s.x = 0; s.y = 0; });
+    tasks.push((time, k) => {
+      if (!visible(frame.parentElement)) return;
+      s.enter += (clamp((innerHeight - frame.parentElement.getBoundingClientRect().top) / (innerHeight * 0.7)) - s.enter) * k;
+      s.rx += (s.y * -5 - s.rx) * k;
+      s.ry += (s.x * 6 - s.ry) * k;
+      frame.style.transform = `perspective(1300px) rotateX(${(1 - s.enter) * 16 + s.rx}deg) rotateY(${s.ry}deg)`;
+    });
+  }
+
+  // 7. Blocks rise into place the first time they are seen.
+  if (!still && 'IntersectionObserver' in window) {
+    const rise = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        rise.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const block of all('[data-reveal]')) {
+      block.classList.add('is-waiting');
+      rise.observe(block);
+    }
+  }
+
+  // 8. Services: the list of levels shows which one is being read.
+  const levels = all('.mz-levels a');
+  if (levels.length) {
+    const mark = () => {
+      let current = 0;
+      all('[data-service]').forEach((service, i) => {
+        if (service.getBoundingClientRect().top < innerHeight * 0.45) current = i;
+      });
+      levels.forEach((link, i) => link.classList.toggle('is-on', i === current));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
+  // 9. Stages: the line fills as they are read.
+  const line = document.querySelector('[data-line]');
+  if (line) {
+    let at = 0;
+    if (still) line.style.setProperty('--fill', 1);
+    else {
+      tasks.push((time, k) => {
+        if (!visible(line)) return;
+        const box = line.getBoundingClientRect();
+        at += (clamp((innerHeight * 0.6 - box.top) / box.height) - at) * k;
+        line.style.setProperty('--fill', at.toFixed(4));
+      });
+    }
+  }
+
+  // 10. A project's drawing draws itself.
+  for (const sheet of all('[data-draw]')) {
+    if (still) break;
+    const paths = all('path', sheet);
+    paths.forEach((path) => path.setAttribute('pathLength', '1'));
+    sheet.classList.add('is-blank');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      sheet.classList.add('is-drawn');
+      observer.disconnect();
+    }, { threshold: 0.35 }).observe(sheet);
+  }
+
+  // 11. Projects by type.
+  const filter = document.querySelector('[data-filter]');
+  if (filter) {
+    filter.hidden = false;
+    const buttons = all('button', filter);
+    const items = all('.mz-projects > li');
+    const count = document.querySelector('[data-filter-count]');
+    filter.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === button));
+      let shown = 0;
+      for (const item of items) {
+        item.hidden = button.value !== '' && item.dataset.type !== button.value;
+        if (!item.hidden) shown += 1;
+      }
+      count.textContent = `عدد المشاريع المعروضة: ${shown}`;
+    });
   }
 
   let before = performance.now();

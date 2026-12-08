@@ -23,12 +23,8 @@ async function get(url) {
   throw new Error('Too many redirects');
 }
 
-let html = await get(`${site}/`);
-if (!html.includes('data-hero')) throw new Error('This is not the home page.');
-if (html.includes('wpadminbar')) throw new Error('The admin bar is showing.');
-
 const demoScript = `<script>
-document.querySelector('.mz-form').addEventListener('submit', (event) => {
+document.querySelector('.mz-form')?.addEventListener('submit', (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   let note = form.querySelector('[role="status"]');
@@ -43,32 +39,50 @@ document.querySelector('.mz-form').addEventListener('submit', (event) => {
 </script>
 `;
 
-html = html
-  // WordPress extras that mean nothing without a server
-  .replace(/<link rel='dns-prefetch'[^>]*>\n?/g, '')
-  .replace(/<link rel="(https:\/\/api\.w\.org\/|EditURI)"[^>]*>\n?/g, '')
-  .replace(/<meta name="generator"[^>]*>\n?/g, '')
-  .replace(/<style id="wp-emoji-styles-inline-css">[\s\S]*?<\/style>\n?/g, '')
-  .replace(/<script id="wp-emoji-settings"[\s\S]*?<\/script>\n?/g, '')
-  .replace(/<script type="module">[\s\S]*?wp-emoji[\s\S]*?<\/script>\n?/g, '')
-  // the request form cannot send from a static page
-  .replace(/ method="post" action="[^"]*admin-post\.php"/, ' novalidate')
-  .replace(/\s*<input type="hidden"[^>]*>/g, '')
-  // local addresses become relative
-  .replaceAll(`${site}/wp-content/themes/mansoob/`, '')
-  .replace(/(assets\/[^"'?]+)\?ver=[\d.]+/g, '$1')
-  .replaceAll(`${site}/#`, '#')
-  .replaceAll(`${site}/`, './')
-  .replace('Seyofi Intelligent Core. All Rights Reserved.</span></p>',
-    `Seyofi Intelligent Core. All Rights Reserved.</span></p>\n\t\t<p>معاينة ثابتة لقالب WordPress. <a href="${repo}">الشيفرة وتجربة لوحة التحكم على GitHub</a></p>`)
-  .replace('</body>', `${demoScript}</body>`);
+const { projects } = JSON.parse(fs.readFileSync(path.join(root, 'theme', 'mansoob', 'data', 'seed.json'), 'utf8'));
+const pages = ['', 'services/', 'projects/', ...projects.map((p) => `projects/${p.slug}/`), 'process/', 'about/', 'contact/', 'privacy/', 'terms/'];
+const published = '/seyofi-mansoob-wordpress/'; // where GitHub Pages serves the preview
 
-if (/127\.0\.0\.1|localhost|wp-admin|nonce/.test(html)) throw new Error('A local address or form token is left in the page.');
+/** One rendered page made static; `up` leads from it back to the preview's root. */
+function still(html, up) {
+  html = html
+    // WordPress extras that mean nothing without a server
+    .replace(/<link rel=(["'])(dns-prefetch|canonical|shortlink|alternate|https:\/\/api\.w\.org\/|EditURI)\1[^>]*>\n?/g, '')
+    .replace(/<meta name="generator"[^>]*>\n?/g, '')
+    .replace(/<style id="wp-emoji-styles-inline-css">[\s\S]*?<\/style>\n?/g, '')
+    .replace(/<script type="speculationrules">[\s\S]*?<\/script>\n?/g, '')
+    .replace(/<script id="wp-emoji-settings"[\s\S]*?<\/script>\n?/g, '')
+    .replace(/<script type="module">[\s\S]*?wp-emoji[\s\S]*?<\/script>\n?/g, '')
+    // the request form cannot send from a static page
+    .replace(/ method="post" action="[^"]*admin-post\.php"/, ' novalidate')
+    .replace(/\s*<input type="hidden"[^>]*>/g, '')
+    // local addresses become relative
+    .replaceAll(`${site}/wp-content/themes/mansoob/`, up)
+    .replace(/(assets\/[^"'?]+)\?ver=[\d.]+/g, '$1')
+    .replaceAll(`${site}/#`, `${up}#`)
+    .replaceAll(`${site}/`, up || './')
+    .replace('Seyofi Intelligent Core. All Rights Reserved.</span></p>',
+      `Seyofi Intelligent Core. All Rights Reserved.</span></p>\n\t\t<p>معاينة ثابتة لقالب WordPress. <a href="${repo}">الشيفرة وتجربة لوحة التحكم على GitHub</a></p>`)
+    .replace('</body>', `${demoScript}</body>`);
+  if (/127\.0\.0\.1|localhost|wp-admin|nonce/.test(html)) throw new Error('A local address or form token is left in a page.');
+  return html;
+}
 
 const docs = path.join(root, 'docs');
+const built = [];
+for (const page of [...pages, '404']) {
+  const html = await get(`${site}/${page === '404' ? 'nothing-here/' : page}`);
+  if (!html.includes('mz-header')) throw new Error(`Not a page of the theme: /${page}`);
+  if (html.includes('wpadminbar')) throw new Error('The admin bar is showing.');
+  if (page === '404') built.push(['404.html', still(html, published)]);
+  else built.push([`${page}index.html`, still(html, '../'.repeat(page.split('/').length - 1))]);
+}
+
 fs.rmSync(docs, { recursive: true, force: true });
-fs.mkdirSync(docs, { recursive: true });
 fs.cpSync(path.join(root, 'theme', 'mansoob', 'assets'), path.join(docs, 'assets'), { recursive: true });
-fs.writeFileSync(path.join(docs, 'index.html'), html);
+for (const [file, html] of built) {
+  fs.mkdirSync(path.dirname(path.join(docs, file)), { recursive: true });
+  fs.writeFileSync(path.join(docs, file), html);
+}
 fs.writeFileSync(path.join(docs, '.nojekyll'), '');
-console.log('docs/index.html', Math.round(html.length / 1024), 'KB');
+console.log(built.length, 'pages in docs/');

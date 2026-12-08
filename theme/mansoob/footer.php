@@ -11,6 +11,13 @@
 				<?php endforeach; ?>
 			</ul>
 		</nav>
+		<ul>
+			<?php foreach ( array( 'privacy' => 'الخصوصية', 'terms' => 'الشروط' ) as $slug => $label ) : ?>
+				<?php if ( get_page_by_path( $slug ) ) : ?>
+					<li><a href="<?php echo esc_url( mansoob_page_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		</ul>
 		<p><span lang="en" class="ltr">© <?php echo esc_html( wp_date( 'Y' ) ); ?> Seyofi Intelligent Core. All Rights Reserved.</span></p>
 	</div>
 </footer>

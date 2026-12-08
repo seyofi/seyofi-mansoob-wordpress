@@ -20,17 +20,17 @@ $items = mansoob_menu();
 		<nav class="mz-nav" aria-label="التنقل الرئيسي">
 			<ul>
 				<?php foreach ( $items as $item ) : ?>
-					<li><a href="<?php echo esc_url( $item[0] ); ?>"><?php echo esc_html( $item[1] ); ?></a></li>
+					<li><a href="<?php echo esc_url( $item[0] ); ?>"<?php mansoob_current( $item[0] ); ?>><?php echo esc_html( $item[1] ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
 		</nav>
-		<a class="mz-btn mz-btn--small mz-cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">اطلب استشارة</a>
+		<a class="mz-btn mz-btn--small mz-cta" href="<?php echo esc_url( mansoob_page_url( 'contact', '#contact' ) ); ?>">اطلب استشارة</a>
 		<details class="mz-menu">
 			<summary>القائمة</summary>
 			<nav aria-label="التنقل الرئيسي">
 				<ul>
 					<?php foreach ( $items as $item ) : ?>
-						<li><a href="<?php echo esc_url( $item[0] ); ?>"><?php echo esc_html( $item[1] ); ?></a></li>
+						<li><a href="<?php echo esc_url( $item[0] ); ?>"<?php mansoob_current( $item[0] ); ?>><?php echo esc_html( $item[1] ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</nav>

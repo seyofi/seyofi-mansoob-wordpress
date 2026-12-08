@@ -11,6 +11,7 @@
 - مجسم فيلا ثلاثي الأبعاد مرسوم بالكود (WebGL دون مكتبات) يرتفع من مخططه مع التمرير، مع اختيار لون الواجهة.
 - صعود بالتمرير عبر ست خدمات، لكل خدمة منسوبها وصورتها.
 - بطاقات مشاريع تنقلب بين الصورة والمخطط، ثم مراحل العمل والفريق ونموذج طلب موعد.
+- صفحات داخلية: الخدمات مع دليل المناسيب، والمشاريع مع تصنيفها وصفحة لكل مشروع يرسم مخططه نفسه، ومراحل العمل بخط يمتلئ مع التمرير، ومن نحن، والتواصل، والخصوصية، والشروط.
 - يعمل على الجوال، ويبقى كاملًا لمن أوقف الحركة في جهازه.
 
 ## ما يعدّله صاحب الموقع من لوحة التحكم
@@ -37,13 +38,13 @@ node dev/serve.mjs
 يفتح على http://127.0.0.1:4340 ويُعاد بناء الموقع مع كل تشغيل.
 
 ## حدود هذه النسخة
-الصفحة الرئيسية العربية فقط. لا توجد بعد صفحات داخلية ولا نسخة إنجليزية، ولم يُختبر على استضافة WordPress حقيقية.
+العربية فقط. لا توجد بعد نسخة إنجليزية، ولم يُختبر على استضافة WordPress حقيقية.
 
 ## الرخصة
 ملفات PHP برخصة GPL-2.0-or-later، وبقية المحتوى (التصميم والصور وCSS وJavaScript) جميع الحقوق محفوظة. التفاصيل في [LICENSE](LICENSE).
 
 ---
 
-**English.** An Arabic (RTL) WordPress concept theme for a fictional engineering consultancy: a code-drawn WebGL villa that rises from its drawing, a scroll-driven climb through the services, projects with plan overlays and a request form saved in the dashboard. Home page only. The building images are AI-generated (Google Gemini) and do not show real projects.
+**English.** An Arabic (RTL) WordPress concept theme for a fictional engineering consultancy: a code-drawn WebGL villa that rises from its drawing, a scroll-driven climb through the services, projects with plan overlays and a request form saved in the dashboard. Home and inner pages (services, projects, process, about, contact), Arabic only. The building images are AI-generated (Google Gemini) and do not show real projects.
 
 © 2026 Seyofi Intelligent Core.

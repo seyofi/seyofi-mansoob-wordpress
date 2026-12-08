@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_post_type_support( 'page', 'excerpt' ); // the line under a page's title
 	register_nav_menus( array( 'primary' => 'القائمة الرئيسية' ) );
 } );
 
@@ -22,7 +23,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_front_page() ) {
 		wp_enqueue_script( 'mansoob-hero', get_theme_file_uri( 'assets/js/hero3d.js' ), array(), $v, true );
 	}
-	wp_enqueue_script( 'mansoob-home', get_theme_file_uri( 'assets/js/home.js' ), array(), $v, true );
+	wp_enqueue_script( 'mansoob-motion', get_theme_file_uri( 'assets/js/motion.js' ), array(), $v, true );
 	// The design brings its own styles; WordPress block styles would override them.
 	wp_dequeue_style( 'wp-block-library' );
 	wp_dequeue_style( 'classic-theme-styles' );
@@ -86,7 +87,37 @@ function mansoob_meta( $post, $key ) {
 	return get_post_meta( $post->ID, '_mansoob_' . $key, true );
 }
 
-/** Menu links: the assigned WordPress menu, or the sections of the home page. */
+/** A field with one item per line, as a list. */
+function mansoob_lines( $post, $key ) {
+	return array_filter( array_map( 'trim', explode( "\n", (string) mansoob_meta( $post, $key ) ) ) );
+}
+
+/** What each service picture shows (read aloud to visitors who cannot see it). */
+function mansoob_service_alt( $layer ) {
+	$alts = array(
+		'soil'        => 'حفر الأساسات وحديد التسليح في موقع بناء',
+		'arch'        => 'ردهة مدخل بارتفاع دورين وجدار خشبي',
+		'structure'   => 'هيكل خرساني قيد الإنشاء ورافعة وقت الغروب',
+		'mep'         => 'غرفة معيشة بإنارة مخفية وفتحات تكييف خطية',
+		'roof'        => 'سطح بمظلة خشبية وألواح شمسية',
+		'supervision' => 'مبنى سكني حديث مكتمل وقت الغروب',
+	);
+	return isset( $alts[ $layer ] ) ? $alts[ $layer ] : '';
+}
+
+/** The address of a page by its slug, or the matching section of the home page. */
+function mansoob_page_url( $slug, $anchor = '' ) {
+	$page = get_page_by_path( $slug );
+	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' ) . $anchor;
+}
+
+/** The list of all services or projects, or the matching section of the home page. */
+function mansoob_archive_url( $type, $anchor ) {
+	$link = get_post_type_archive_link( $type );
+	return $link ? $link : home_url( '/' ) . $anchor;
+}
+
+/** Menu links: the assigned WordPress menu, or the theme's own pages. */
 function mansoob_menu() {
 	$locations = get_nav_menu_locations();
 	$items     = ! empty( $locations['primary'] ) ? wp_get_nav_menu_items( $locations['primary'] ) : array();
@@ -95,12 +126,21 @@ function mansoob_menu() {
 			return array( $item->url, $item->title );
 		}, $items );
 	}
-	$home = home_url( '/' );
 	return array(
-		array( $home . '#services-title', 'الخدمات' ),
-		array( $home . '#projects-title', 'المشاريع' ),
-		array( $home . '#process-title', 'مراحل العمل' ),
-		array( $home . '#team-title', 'من نحن' ),
-		array( $home . '#contact', 'تواصل' ),
+		array( mansoob_archive_url( 'mansoob_service', '#services-title' ), 'الخدمات' ),
+		array( mansoob_archive_url( 'mansoob_project', '#projects-title' ), 'المشاريع' ),
+		array( mansoob_page_url( 'process', '#process-title' ), 'مراحل العمل' ),
+		array( mansoob_page_url( 'about', '#team-title' ), 'من نحن' ),
+		array( mansoob_page_url( 'contact', '#contact' ), 'تواصل' ),
 	);
+}
+
+/** Marks the menu link of the page being read. */
+function mansoob_current( $url ) {
+	$here = trailingslashit( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ) );
+	$link = trailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$part = false === strpos( $url, '#' ) && ! is_front_page() && 0 === strpos( $here, $link ) && trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ) !== $link;
+	if ( $part ) {
+		echo ' aria-current="page"';
+	}
 }

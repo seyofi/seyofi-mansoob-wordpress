@@ -18,6 +18,9 @@ function mansoob_types() {
 			'layer'        => array( 'طبقة الرسم (soil, arch, structure, mep, roof, supervision)', 'text' ),
 			'level'        => array( 'المنسوب المعروض بجانب الاسم', 'text' ),
 			'deliverables' => array( 'ما يستلمه العميل (سطر لكل بند)', 'textarea' ),
+			'needed'       => array( 'متى تحتاجها', 'textarea' ),
+			'from'         => array( 'ما نحتاجه من العميل', 'textarea' ),
+			'example'      => array( 'مشروع مثال (الاسم اللطيف للمشروع)', 'text' ),
 		) ),
 		'mansoob_project' => array( 'المشاريع', 'مشروع', 'building', array(
 			'type'  => array( 'النوع', 'text' ),
@@ -26,21 +29,33 @@ function mansoob_types() {
 			'scope' => array( 'نطاق العمل', 'text' ),
 			'tile'  => array( 'لون خلفية المخطط', 'color' ),
 			'plan'  => array( 'رسم المخطط (يظهر إن لم تضع صورة بارزة)', 'text' ),
+			'challenge' => array( 'التحدي', 'textarea' ),
+			'work'      => array( 'ما عملناه (سطر لكل بند)', 'textarea' ),
+			'handover'  => array( 'ما استلمه المالك (سطر لكل بند)', 'textarea' ),
+			'services'  => array( 'الخدمات المقدمة (مفاتيح الطبقات مفصولة بفواصل)', 'text' ),
 		) ),
 		'mansoob_stage' => array( 'مراحل العمل', 'مرحلة', 'list-view', array(
 			'approve' => array( 'ما يعتمده العميل في المرحلة', 'text' ),
+			'yours'   => array( 'ما على العميل', 'textarea' ),
+			'receive' => array( 'ما يستلمه العميل', 'textarea' ),
 		) ),
 		'mansoob_member' => array( 'الفريق', 'تخصص', 'groups', array(
 			'icon' => array( 'الرمز (lead, structural, mep, site)', 'text' ),
+			'owns' => array( 'مسؤول عن (سطر لكل بند)', 'textarea' ),
 		) ),
 	);
 }
 
-add_action( 'init', function () {
+function mansoob_register_types() {
+	// Services and projects have their own pages; stages and team members appear inside pages.
+	$archives = array( 'mansoob_service' => 'services', 'mansoob_project' => 'projects' );
 	foreach ( mansoob_types() as $type => $def ) {
+		$slug = isset( $archives[ $type ] ) ? $archives[ $type ] : false;
 		register_post_type( $type, array(
 			'labels'       => array( 'name' => $def[0], 'singular_name' => $def[1], 'add_new_item' => 'إضافة ' . $def[1], 'edit_item' => 'تعديل ' . $def[1] ),
-			'public'       => false,
+			'public'       => (bool) $slug,
+			'has_archive'  => $slug,
+			'rewrite'      => $slug ? array( 'slug' => $slug, 'with_front' => false ) : false,
 			'show_ui'      => true,
 			'show_in_rest' => false,
 			'menu_icon'    => 'dashicons-' . $def[2],
@@ -56,6 +71,12 @@ add_action( 'init', function () {
 		'capabilities' => array( 'create_posts' => 'do_not_allow' ),
 		'map_meta_cap' => true,
 	) );
+}
+add_action( 'init', 'mansoob_register_types' );
+
+register_activation_hook( __FILE__, function () {
+	mansoob_register_types();
+	flush_rewrite_rules();
 } );
 
 add_action( 'add_meta_boxes', function () {
@@ -98,7 +119,7 @@ function mansoob_project_types() {
 	return array( 'villa' => 'فيلا سكنية', 'commercial' => 'مبنى تجاري', 'industrial' => 'مستودع أو منشأة صناعية', 'renovation' => 'ترميم أو إضافة' );
 }
 
-/** The home page form: saved in the dashboard under «طلبات الزوار». */
+/** The request form (home and contact pages): saved in the dashboard under «طلبات الزوار». */
 function mansoob_handle_request() {
 	$back = wp_get_referer() ? wp_get_referer() : home_url( '/' );
 	$back = remove_query_arg( 'request', $back );

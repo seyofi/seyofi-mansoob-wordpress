@@ -2,14 +2,6 @@
 defined( 'ABSPATH' ) || exit;
 $contact  = home_url( '/#contact' );
 $services = mansoob_posts( 'mansoob_service' );
-$alts     = array(
-	'soil'        => 'حفر الأساسات وحديد التسليح في موقع بناء',
-	'arch'        => 'ردهة مدخل بارتفاع دورين وجدار خشبي',
-	'structure'   => 'هيكل خرساني قيد الإنشاء ورافعة وقت الغروب',
-	'mep'         => 'غرفة معيشة بإنارة مخفية وفتحات تكييف خطية',
-	'roof'        => 'سطح بمظلة خشبية وألواح شمسية',
-	'supervision' => 'مبنى سكني حديث مكتمل وقت الغروب',
-);
 get_header();
 ?>
 
@@ -74,17 +66,18 @@ get_header();
 				?>
 				<li class="mz-slide" data-level="<?php echo esc_attr( $level ); ?>">
 					<?php if ( $image ) : ?>
-						<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( isset( $alts[ $layer ] ) ? $alts[ $layer ] : '' ); ?>" width="1344" height="756" loading="lazy">
+						<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( mansoob_service_alt( $layer ) ); ?>" width="1344" height="756" loading="lazy">
 					<?php endif; ?>
 					<div class="mz-slide__text">
 						<span class="mz-slide__level ltr"><?php echo esc_html( $level ); ?></span>
 						<h3><?php echo esc_html( get_the_title( $service ) ); ?></h3>
 						<p><?php echo esc_html( $service->post_excerpt ); ?></p>
 						<ul class="mz-tags" aria-label="ما تستلمه">
-							<?php foreach ( array_filter( array_map( 'trim', explode( "\n", (string) mansoob_meta( $service, 'deliverables' ) ) ) ) as $item ) : ?>
+							<?php foreach ( mansoob_lines( $service, 'deliverables' ) as $item ) : ?>
 								<li><?php echo esc_html( $item ); ?></li>
 							<?php endforeach; ?>
 						</ul>
+						<a class="mz-more" href="<?php echo esc_url( mansoob_archive_url( 'mansoob_service', '#services-title' ) . '#' . $layer ); ?>">تفاصيل الخدمة</a>
 					</div>
 				</li>
 			<?php endforeach; ?>
@@ -101,34 +94,10 @@ get_header();
 		<p class="mz-lead"><?php mansoob_text( 'projects_lead' ); ?></p>
 		<ul class="mz-projects">
 			<?php foreach ( mansoob_posts( 'mansoob_project', 3 ) as $project ) : ?>
-				<?php
-				$plan  = mansoob_meta( $project, 'plan' );
-				$image = mansoob_image_url( $project, 'prj-' . $plan );
-				$area  = mansoob_meta( $project, 'area' );
-				$facts = array( 'النوع' => mansoob_meta( $project, 'type' ), 'مسطح البناء' => $area ? $area . ' م²' : '', 'المدينة' => mansoob_meta( $project, 'city' ), 'نطاق العمل' => mansoob_meta( $project, 'scope' ) );
-				?>
-				<li>
-					<article class="mz-card<?php echo $image ? '' : ' show-plan'; ?>" data-card>
-						<div class="mz-card__media">
-							<?php if ( $image ) : ?>
-								<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( 'صورة تصورية: ' . get_the_title( $project ) ); ?>" width="1344" height="756" loading="lazy">
-							<?php endif; ?>
-							<div class="mz-card__plan plan-tile" style="background-color:<?php echo esc_attr( mansoob_meta( $project, 'tile' ) ); ?>"><?php mansoob_art( 'plan-' . $plan ); ?></div>
-							<?php if ( $image ) : ?>
-								<button type="button" data-plan-toggle aria-pressed="false">المخطط</button>
-							<?php endif; ?>
-						</div>
-						<h3><?php echo esc_html( get_the_title( $project ) ); ?></h3>
-						<dl>
-							<?php foreach ( $facts as $term => $value ) : ?>
-								<div><dt><?php echo esc_html( $term ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
-							<?php endforeach; ?>
-						</dl>
-						<p class="mz-card__note">مشروع توضيحي لا يمثل عميلًا حقيقيًا</p>
-					</article>
-				</li>
+				<?php get_template_part( 'parts/project-card', null, array( 'project' => $project ) ); ?>
 			<?php endforeach; ?>
 		</ul>
+		<p class="mz-all"><a class="mz-btn mz-btn--ghost" href="<?php echo esc_url( mansoob_archive_url( 'mansoob_project', '#projects-title' ) ); ?>">كل المشاريع</a></p>
 	</div>
 </section>
 
@@ -146,6 +115,7 @@ get_header();
 				</li>
 			<?php endforeach; ?>
 		</ol>
+		<p class="mz-all"><a class="mz-btn mz-btn--ghost" href="<?php echo esc_url( mansoob_page_url( 'process', '#process-title' ) ); ?>">المراحل بالتفصيل</a></p>
 	</div>
 </section>
 
@@ -165,44 +135,7 @@ get_header();
 	</div>
 </section>
 
-<section id="contact" class="mz-section mz-contact" aria-labelledby="contact-title">
-	<div class="wrap mz-contact__grid">
-		<div>
-			<h2 id="contact-title" class="mz-title"><?php mansoob_text( 'contact_title' ); ?></h2>
-			<p class="mz-lead"><?php mansoob_text( 'contact_lead' ); ?></p>
-			<ul class="mz-tips">
-				<li>جهّز صورة الصك أو الكروكي إن وجدت.</li>
-				<li>اذكر المدينة والحي ومساحة الأرض.</li>
-				<li>لا التزام مالي قبل عرض مكتوب توافق عليه.</li>
-			</ul>
-		</div>
-		<form class="mz-form on-light" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<?php
-			$state = isset( $_GET['request'] ) ? sanitize_key( $_GET['request'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-			if ( 'sent' === $state ) {
-				echo '<p role="status" class="notice-ok mz-wide">وصل طلبك. سنتواصل معك لتحديد الموعد.</p>';
-			} elseif ( 'error' === $state ) {
-				echo '<p role="alert" class="notice-error mz-wide">لم يُرسل الطلب. تأكد من الاسم والمدينة ورقم جوال يبدأ بـ05 ثم أعد المحاولة.</p>';
-			}
-			wp_nonce_field( 'mansoob_request', 'mansoob_nonce' );
-			?>
-			<input type="hidden" name="action" value="mansoob_request">
-			<input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-			<label>الاسم<input class="field" name="full_name" autocomplete="name" maxlength="80" required></label>
-			<label>رقم الجوال<input class="field" name="mobile" type="tel" autocomplete="tel" placeholder="05XXXXXXXX" dir="ltr" maxlength="20" required></label>
-			<label>نوع المشروع
-				<select class="field" name="project_type" required>
-					<?php foreach ( ( function_exists( 'mansoob_project_types' ) ? mansoob_project_types() : array() ) as $value => $label ) : ?>
-						<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
-					<?php endforeach; ?>
-				</select>
-			</label>
-			<label>المدينة<input class="field" name="city" autocomplete="address-level2" maxlength="60" required></label>
-			<label class="mz-wide">ماذا تحتاج؟ (اختياري)<textarea class="field" name="message" maxlength="600" rows="4"></textarea></label>
-			<p class="mz-wide"><button type="submit" class="mz-btn">أرسل الطلب</button></p>
-		</form>
-	</div>
-</section>
+<?php get_template_part( 'parts/contact' ); ?>
 
 <?php
 get_footer();
