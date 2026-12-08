@@ -1,0 +1,22 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "منسوب: قالب WordPress تجريبي", "author": "seyofi", "description": "Concept theme for a fictional engineering consultancy. Runs in your browser." },
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "landingPage": "/",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "git:directory", "url": "https://github.com/seyofi/seyofi-mansoob-wordpress", "ref": "main", "path": "plugin/mansoob-core" },
+      "options": { "activate": true, "targetFolderName": "mansoob-core" }
+    },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "git:directory", "url": "https://github.com/seyofi/seyofi-mansoob-wordpress", "ref": "main", "path": "theme/mansoob" },
+      "options": { "activate": true, "targetFolderName": "mansoob" }
+    },
+    { "step": "setSiteOptions", "options": { "blogname": "منسوب", "blogdescription": "تصميم وإشراف هندسي (موقع توضيحي)", "timezone_string": "Asia/Riyadh", "blog_public": "0" } },
+    { "step": "writeFile", "path": "/wordpress/mansoob-seed.php", "data": { "resource": "url", "url": "https://raw.githubusercontent.com/seyofi/seyofi-mansoob-wordpress/main/dev/seed.php" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/mansoob-seed.php';" }
+  ]
+}

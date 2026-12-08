@@ -1,0 +1,9 @@
+{
+  "steps": [
+    { "step": "activatePlugin", "pluginPath": "mansoob-core/mansoob-core.php" },
+    { "step": "activateTheme", "themeFolderName": "mansoob" },
+    { "step": "setSiteOptions", "options": { "blogname": "منسوب", "blogdescription": "تصميم وإشراف هندسي (موقع توضيحي)", "timezone_string": "Asia/Riyadh", "blog_public": "0" } },
+    { "step": "runPHP", "code": "<?php require '/mansoob-dev/seed.php';" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; update_user_meta( 1, 'show_admin_bar_front', 'false' );" }
+  ]
+}

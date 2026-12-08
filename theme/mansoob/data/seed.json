@@ -1,0 +1,920 @@
+{
+ "services": [
+  {
+   "key": "soil",
+   "example": "roof-extension",
+   "level": "−3.00",
+   "name": {
+    "ar": "التربة والأساسات",
+    "en": "Soil and foundations"
+   },
+   "summary": {
+    "ar": "نبدأ بجسّات التربة، ونحدد نوع الأساس المناسب قبل أي رسم.",
+    "en": "We start with soil borings and settle the foundation type before any drawing."
+   },
+   "deliverables": {
+    "ar": [
+     "تقرير فحص التربة",
+     "توصية نوع الأساس"
+    ],
+    "en": [
+     "Soil investigation report",
+     "Foundation recommendation"
+    ]
+   },
+   "needed": {
+    "ar": "قبل التصميم، وعند شراء أرض لا تعرف طبيعة تربتها، أو قبل إضافة دور فوق مبنى قائم.",
+    "en": "Before design, when buying a plot with unknown ground, or before adding a floor to an existing building."
+   },
+   "from": {
+    "ar": "كروكي الأرض وموقعها، وإمكانية دخول معدة الحفر.",
+    "en": "The plot sketch and location, and access for the drilling rig."
+   }
+  },
+  {
+   "key": "arch",
+   "example": "twin-houses",
+   "level": "±0.00",
+   "name": {
+    "ar": "التصميم المعماري",
+    "en": "Architecture"
+   },
+   "summary": {
+    "ar": "توزيع الفراغات والواجهات حسب أسلوب سكنك وعملك واشتراطات الحي.",
+    "en": "Layouts and façades shaped around how you live or work, and the district rules."
+   },
+   "deliverables": {
+    "ar": [
+     "مخططات الأدوار والواجهات",
+     "منظور ثلاثي الأبعاد",
+     "ملف رخصة البناء"
+    ],
+    "en": [
+     "Floor plans and elevations",
+     "3D views",
+     "Building permit set"
+    ]
+   },
+   "needed": {
+    "ar": "عند بناء جديد، أو تغيير استخدام مبنى، أو إعادة توزيع فراغاته.",
+    "en": "For a new building, a change of use, or a new interior layout."
+   },
+   "from": {
+    "ar": "صورة الصك أو الكروكي، وعدد أفراد الأسرة أو الموظفين، وأمثلة تعجبك.",
+    "en": "The deed or plot sketch, how many people will use it, and examples you like."
+   }
+  },
+  {
+   "key": "structure",
+   "example": "office-building",
+   "level": "+4.00",
+   "name": {
+    "ar": "الهيكل الإنشائي",
+    "en": "Structure"
+   },
+   "summary": {
+    "ar": "حساب الأحمال ورسومات الحديد والخرسانة، مع جدول كميات.",
+    "en": "Load calculations, reinforcement drawings and a bill of quantities."
+   },
+   "deliverables": {
+    "ar": [
+     "المخططات الإنشائية",
+     "المذكرة الحسابية",
+     "جدول الكميات"
+    ],
+    "en": [
+     "Structural drawings",
+     "Calculation note",
+     "Bill of quantities"
+    ]
+   },
+   "needed": {
+    "ar": "مع كل تصميم جديد، وعند إزالة جدار أو إضافة دور أو ظهور تشققات.",
+    "en": "With every new design, and before removing a wall, adding a floor, or when cracks appear."
+   },
+   "from": {
+    "ar": "المخططات المعمارية، وتقرير التربة، ومخططات المبنى القائم إن وجدت.",
+    "en": "Architectural drawings, the soil report, and existing drawings if any."
+   }
+  },
+  {
+   "key": "mep",
+   "example": "courtyard-villa",
+   "level": "+8.00",
+   "name": {
+    "ar": "الكهرباء والميكانيكا",
+    "en": "Electrical and mechanical"
+   },
+   "summary": {
+    "ar": "الأحمال الكهربائية والتكييف والسباكة منسقة مع الهيكل قبل التنفيذ.",
+    "en": "Power, cooling and plumbing coordinated with the structure before site work."
+   },
+   "deliverables": {
+    "ar": [
+     "مخططات الكهرباء والسباكة",
+     "حساب أحمال التكييف"
+    ],
+    "en": [
+     "Electrical and plumbing drawings",
+     "Cooling load calculation"
+    ]
+   },
+   "needed": {
+    "ar": "قبل صب أول سقف، حتى لا تُكسر الخرسانة لتمرير ما نُسي.",
+    "en": "Before the first slab is poured, so nothing has to be drilled through later."
+   },
+   "from": {
+    "ar": "المخططات المعمارية، والأجهزة الكبيرة التي تنوي تركيبها.",
+    "en": "Architectural drawings and the large equipment you plan to install."
+   }
+  },
+  {
+   "key": "roof",
+   "example": "cold-store",
+   "level": "+12.00",
+   "name": {
+    "ar": "السطح والغلاف الخارجي",
+    "en": "Roof and envelope"
+   },
+   "summary": {
+    "ar": "العزل المائي والحراري وتصريف الأمطار وتفاصيل الواجهة.",
+    "en": "Waterproofing, insulation, drainage and façade details."
+   },
+   "deliverables": {
+    "ar": [
+     "تفاصيل العزل",
+     "جدول مواد الواجهة"
+    ],
+    "en": [
+     "Insulation details",
+     "Façade material schedule"
+    ]
+   },
+   "needed": {
+    "ar": "مع التصميم التفصيلي، أو عند تسرب الماء وارتفاع فاتورة التكييف.",
+    "en": "During detailed design, or when there are leaks and high cooling bills."
+   },
+   "from": {
+    "ar": "المخططات، وصور السطح والواجهات للمباني القائمة.",
+    "en": "The drawings, plus roof and façade photos for existing buildings."
+   }
+  },
+  {
+   "key": "supervision",
+   "example": "street-shops",
+   "level": "−3.00 → +12.00",
+   "name": {
+    "ar": "الإشراف على التنفيذ",
+    "en": "Site supervision"
+   },
+   "summary": {
+    "ar": "زيارات موثقة بالصور، واستلام كل مرحلة قبل أن تبدأ التي بعدها.",
+    "en": "Photo-logged visits, with each stage accepted before the next one starts."
+   },
+   "deliverables": {
+    "ar": [
+     "تقرير لكل زيارة بالصور",
+     "قوائم الملاحظات ومتابعتها",
+     "محضر تسليم"
+    ],
+    "en": [
+     "A photo report for every visit",
+     "Snag lists and follow-up",
+     "Handover record"
+    ]
+   },
+   "needed": {
+    "ar": "طوال التنفيذ، من الحفر حتى استلام المفتاح.",
+    "en": "Throughout construction, from excavation to handover."
+   },
+   "from": {
+    "ar": "المخططات المعتمدة، وعقد المقاول، والجدول الزمني.",
+    "en": "Approved drawings, the contractor’s agreement and the programme."
+   }
+  }
+ ],
+ "projects": [
+  {
+   "slug": "courtyard-villa",
+   "plan": "villa",
+   "type": "residential",
+   "city": "riyadh",
+   "area": 420,
+   "services": [
+    "soil",
+    "arch",
+    "structure",
+    "mep",
+    "supervision"
+   ],
+   "name": {
+    "ar": "فيلا الفناء",
+    "en": "Courtyard villa"
+   },
+   "scope": {
+    "ar": "تصميم وإشراف",
+    "en": "Design and supervision"
+   },
+   "brief": {
+    "ar": "أسرة تريد بيتًا يطل على الداخل، بخصوصية كاملة ومجلس مستقل المدخل.",
+    "en": "A family wanted a house that looks inwards, fully private, with a separate entrance to the majlis."
+   },
+   "challenge": {
+    "ar": "أرض محاطة بالجيران من ثلاث جهات، فلا نوافذ كبيرة نحو الخارج.",
+    "en": "Neighbours on three sides ruled out large outward-facing windows."
+   },
+   "work": {
+    "ar": [
+     "فناء مظلل في الوسط تفتح عليه غرف المعيشة.",
+     "مدخلان منفصلان للأسرة والضيوف.",
+     "تنسيق مجاري التكييف مع الأسقف قبل الصب.",
+     "استلام كل مرحلة في الموقع بتقرير مصور."
+    ],
+    "en": [
+     "A shaded central courtyard that the living spaces open onto.",
+     "Separate entrances for family and guests.",
+     "Ducts coordinated with the slabs before pouring.",
+     "Each stage accepted on site with a photo report."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "المخططات المعتمدة",
+     "تقارير الزيارات",
+     "محضر التسليم"
+    ],
+    "en": [
+     "Approved drawings",
+     "Visit reports",
+     "Handover record"
+    ]
+   }
+  },
+  {
+   "slug": "office-building",
+   "plan": "office",
+   "type": "commercial",
+   "city": "dammam",
+   "area": 1850,
+   "services": [
+    "soil",
+    "arch",
+    "structure",
+    "mep",
+    "roof"
+   ],
+   "name": {
+    "ar": "مبنى مكاتب صغير",
+    "en": "Small office building"
+   },
+   "scope": {
+    "ar": "تصميم تفصيلي",
+    "en": "Detailed design"
+   },
+   "brief": {
+    "ar": "مالك يريد مكاتب يؤجرها كاملة أو مقسمة دون هدم.",
+    "en": "The owner wanted floors that can be let whole or split without demolition."
+   },
+   "challenge": {
+    "ar": "تربة قريبة من البحر، ومرونة التقسيم تعني أعمدة قليلة داخل المساحة.",
+    "en": "Coastal ground, and flexible floors meant very few internal columns."
+   },
+   "work": {
+    "ar": [
+     "توصية أساسات مبنية على تقرير التربة.",
+     "شبكة أعمدة تترك المساحة المكتبية مفتوحة.",
+     "أنظمة كهرباء وتكييف مقسمة لكل مستأجر محتمل.",
+     "تفاصيل عزل وواجهة تناسب الرطوبة العالية."
+    ],
+    "en": [
+     "A foundation recommendation based on the soil report.",
+     "A column grid that keeps the office floor open.",
+     "Power and cooling split per possible tenant.",
+     "Insulation and façade details for high humidity."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "مخططات الرخصة",
+     "المذكرة الحسابية",
+     "جدول الكميات"
+    ],
+    "en": [
+     "Permit drawings",
+     "Calculation note",
+     "Bill of quantities"
+    ]
+   }
+  },
+  {
+   "slug": "cold-store",
+   "plan": "store",
+   "type": "industrial",
+   "city": "jeddah",
+   "area": 2400,
+   "services": [
+    "supervision",
+    "roof"
+   ],
+   "name": {
+    "ar": "مستودع مبرد",
+    "en": "Cold storage warehouse"
+   },
+   "scope": {
+    "ar": "إشراف على التنفيذ",
+    "en": "Site supervision"
+   },
+   "brief": {
+    "ar": "منشأة لديها مخططات جاهزة وتريد من يراقب المقاول نيابة عنها.",
+    "en": "A business with finished drawings wanted someone to watch the contractor on its behalf."
+   },
+   "challenge": {
+    "ar": "أي فجوة في العزل تعني فقدان البرودة وارتفاع كلفة التشغيل.",
+    "en": "Any gap in the insulation means lost cooling and higher running costs."
+   },
+   "work": {
+    "ar": [
+     "مراجعة المخططات قبل بدء المقاول وتسجيل التعارضات.",
+     "فحص وصلات الألواح العازلة قبل تغطيتها.",
+     "مطابقة المواد الموردة مع المواصفات.",
+     "قائمة ملاحظات تُغلق قبل التسليم."
+    ],
+    "en": [
+     "A drawing review before work started, with clashes logged.",
+     "Insulated panel joints checked before being covered.",
+     "Delivered materials checked against the specification.",
+     "A snag list closed before handover."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "تقارير الزيارات",
+     "سجل الملاحظات",
+     "محضر التسليم"
+    ],
+    "en": [
+     "Visit reports",
+     "Snag log",
+     "Handover record"
+    ]
+   }
+  },
+  {
+   "slug": "roof-extension",
+   "plan": "extension",
+   "type": "renovation",
+   "city": "riyadh",
+   "area": 160,
+   "services": [
+    "soil",
+    "structure",
+    "arch",
+    "roof"
+   ],
+   "name": {
+    "ar": "إضافة دور علوي",
+    "en": "Rooftop extension"
+   },
+   "scope": {
+    "ar": "دراسة إنشائية وتصميم",
+    "en": "Structural study and design"
+   },
+   "brief": {
+    "ar": "ملحق علوي لابن متزوج فوق بيت قائم، والأسرة تبقى ساكنة أثناء العمل.",
+    "en": "An upper flat for a married son on top of an occupied family house."
+   },
+   "challenge": {
+    "ar": "لا مخططات إنشائية للمبنى القديم، ولا يُعرف ما يتحمله.",
+    "en": "No structural drawings survived, so the existing capacity was unknown."
+   },
+   "work": {
+    "ar": [
+     "رفع المبنى القائم وفحص الأعمدة والأساسات.",
+     "حساب الأحمال الإضافية قبل رسم أي غرفة.",
+     "جدران خفيفة ودرج خارجي مستقل.",
+     "إعادة عزل السطح الجديد وتصريف مياهه."
+    ],
+    "en": [
+     "A measured survey, with columns and footings inspected.",
+     "Extra loads checked before any room was drawn.",
+     "Lightweight walls and an independent external stair.",
+     "New roof waterproofing and drainage."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "تقرير تقييم المبنى القائم",
+     "المخططات",
+     "تفاصيل العزل"
+    ],
+    "en": [
+     "Existing building assessment",
+     "Drawings",
+     "Insulation details"
+    ]
+   }
+  },
+  {
+   "slug": "street-shops",
+   "plan": "shops",
+   "type": "commercial",
+   "city": "abha",
+   "area": 640,
+   "services": [
+    "soil",
+    "arch",
+    "structure",
+    "mep",
+    "supervision"
+   ],
+   "name": {
+    "ar": "محلات على شارع الحي",
+    "en": "Neighbourhood shop row"
+   },
+   "scope": {
+    "ar": "تصميم وإشراف",
+    "en": "Design and supervision"
+   },
+   "brief": {
+    "ar": "خمسة محلات صغيرة للإيجار بمواقف أمامية وواجهة موحدة.",
+    "en": "Five small shops to let, with front parking and one consistent façade."
+   },
+   "challenge": {
+    "ar": "أرض مائلة وأمطار غزيرة، فلا بد من منع الماء عن المحلات.",
+    "en": "A sloping site with heavy rain, so water had to be kept out of the shops."
+   },
+   "work": {
+    "ar": [
+     "مناسيب أرضية متدرجة تتبع ميل الشارع.",
+     "تصريف أمطار للمواقف قبل الأرصفة.",
+     "عداد ومدخل خدمة مستقل لكل محل.",
+     "زيارات إشراف في مراحل الأساس والسقف والعزل."
+    ],
+    "en": [
+     "Stepped floor levels that follow the street.",
+     "Parking drainage that catches water before the pavement.",
+     "A separate meter and service entry for each shop.",
+     "Site visits at footing, slab and waterproofing stages."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "المخططات المعتمدة",
+     "تقارير الزيارات",
+     "محضر التسليم"
+    ],
+    "en": [
+     "Approved drawings",
+     "Visit reports",
+     "Handover record"
+    ]
+   }
+  },
+  {
+   "slug": "twin-houses",
+   "plan": "duplex",
+   "type": "residential",
+   "city": "khobar",
+   "area": 560,
+   "services": [
+    "arch",
+    "structure",
+    "mep"
+   ],
+   "name": {
+    "ar": "بيتان متلاصقان",
+    "en": "Pair of attached houses"
+   },
+   "scope": {
+    "ar": "تصميم",
+    "en": "Design"
+   },
+   "brief": {
+    "ar": "أخوان يبنيان معًا على أرض واحدة، ويريد كل منهما بيتًا مستقلًا تمامًا.",
+    "en": "Two brothers building on one plot, each wanting a fully independent home."
+   },
+   "challenge": {
+    "ar": "الفصل الصوتي والخدمي بين البيتين دون خسارة مساحة.",
+    "en": "Separating sound and services between the homes without losing floor area."
+   },
+   "work": {
+    "ar": [
+     "توزيع متناظر يضع الأدراج على الجدار المشترك.",
+     "جدار فاصل مزدوج.",
+     "عدادات وتمديدات منفصلة بالكامل.",
+     "واجهة واحدة بمدخلين متباعدين."
+    ],
+    "en": [
+     "A mirrored plan that puts both stairs on the party wall.",
+     "A double separating wall.",
+     "Completely separate meters and services.",
+     "One façade with two well-spaced entrances."
+    ]
+   },
+   "handover": {
+    "ar": [
+     "مخططات الرخصة",
+     "المخططات التنفيذية",
+     "جدول الكميات"
+    ],
+    "en": [
+     "Permit drawings",
+     "Construction drawings",
+     "Bill of quantities"
+    ]
+   }
+  }
+ ],
+ "typeLabels": {
+  "residential": {
+   "ar": "سكني",
+   "en": "Residential"
+  },
+  "commercial": {
+   "ar": "تجاري",
+   "en": "Commercial"
+  },
+  "industrial": {
+   "ar": "صناعي",
+   "en": "Industrial"
+  },
+  "renovation": {
+   "ar": "ترميم وإضافة",
+   "en": "Renovation and extension"
+  }
+ },
+ "cityLabels": {
+  "riyadh": {
+   "ar": "الرياض",
+   "en": "Riyadh"
+  },
+  "jeddah": {
+   "ar": "جدة",
+   "en": "Jeddah"
+  },
+  "dammam": {
+   "ar": "الدمام",
+   "en": "Dammam"
+  },
+  "khobar": {
+   "ar": "الخبر",
+   "en": "Khobar"
+  },
+  "abha": {
+   "ar": "أبها",
+   "en": "Abha"
+  }
+ },
+ "cityTile": {
+  "riyadh": "#8f5a32",
+  "jeddah": "#22647a",
+  "dammam": "#24604f",
+  "khobar": "#24604f",
+  "abha": "#8c3a2c"
+ },
+ "stages": [
+  {
+   "name": {
+    "ar": "دراسة الموقع",
+    "en": "Site study"
+   },
+   "summary": {
+    "ar": "زيارة الأرض ومراجعة الصك والاشتراطات وفحص التربة.",
+    "en": "Site visit, deed and zoning review, soil test."
+   },
+   "yours": {
+    "ar": "صورة الصك أو الكروكي، وما تتوقع من المبنى.",
+    "en": "The deed or plot sketch and what you expect from the building."
+   },
+   "receive": {
+    "ar": "ملخص الاشتراطات وتقرير التربة وبرنامج المساحات.",
+    "en": "A zoning summary, the soil report and a space programme."
+   },
+   "approve": {
+    "ar": "برنامج المساحات",
+    "en": "The space programme"
+   }
+  },
+  {
+   "name": {
+    "ar": "الفكرة التصميمية",
+    "en": "Concept"
+   },
+   "summary": {
+    "ar": "بديلان لتوزيع الفراغات مع تقدير أولي للتكلفة.",
+    "en": "Two layout options with a first cost estimate."
+   },
+   "yours": {
+    "ar": "ملاحظاتك على البديلين.",
+    "en": "Your comments on both options."
+   },
+   "receive": {
+    "ar": "مخططات أولية وتقدير تكلفة تقريبي بافتراضاته.",
+    "en": "Sketch plans and a rough cost estimate with its assumptions."
+   },
+   "approve": {
+    "ar": "أحد البديلين",
+    "en": "One option"
+   }
+  },
+  {
+   "name": {
+    "ar": "التصميم التفصيلي",
+    "en": "Detailed design"
+   },
+   "summary": {
+    "ar": "المخططات المعمارية والإنشائية والكهروميكانيكية منسقة.",
+    "en": "Coordinated architectural, structural and MEP drawings."
+   },
+   "yours": {
+    "ar": "اختيار التشطيبات الأساسية.",
+    "en": "Your choice of the main finishes."
+   },
+   "receive": {
+    "ar": "المخططات الكاملة وملف رخصة البناء.",
+    "en": "Full drawing set and building permit file."
+   },
+   "approve": {
+    "ar": "مخططات الرخصة",
+    "en": "The permit drawings"
+   }
+  },
+  {
+   "name": {
+    "ar": "اختيار المقاول",
+    "en": "Tender"
+   },
+   "summary": {
+    "ar": "جدول كميات موحد ومقارنة العروض على أساس واحد.",
+    "en": "One bill of quantities, offers compared like for like."
+   },
+   "yours": {
+    "ar": "أسماء المقاولين الذين تثق بهم إن وجدوا.",
+    "en": "Any contractors you already trust."
+   },
+   "receive": {
+    "ar": "جدول مقارنة يوضح ما يشمله كل عرض وما لا يشمله.",
+    "en": "A comparison showing what each offer includes and leaves out."
+   },
+   "approve": {
+    "ar": "المقاول والعقد",
+    "en": "Contractor and contract"
+   }
+  },
+  {
+   "name": {
+    "ar": "الإشراف والتسليم",
+    "en": "Supervision"
+   },
+   "summary": {
+    "ar": "زيارات موثقة بالصور، واستلام كل مرحلة قبل التالية.",
+    "en": "Photo-logged visits; each stage accepted before the next."
+   },
+   "yours": {
+    "ar": "قرارك في أي تغيير قبل تنفيذه.",
+    "en": "Your decision on any change before it is built."
+   },
+   "receive": {
+    "ar": "تقرير بعد كل زيارة، وقائمة ملاحظات محدثة.",
+    "en": "A report after each visit and an updated snag list."
+   },
+   "approve": {
+    "ar": "محضر التسليم",
+    "en": "The handover record"
+   }
+  }
+ ],
+ "team": [
+  {
+   "key": "lead",
+   "role": {
+    "ar": "مدير المشروع",
+    "en": "Project lead"
+   },
+   "summary": {
+    "ar": "مهندس معماري، وهو نقطة تواصلك الوحيدة من أول زيارة.",
+    "en": "An architect, your single contact from the first visit."
+   },
+   "owns": {
+    "ar": [
+     "برنامج المساحات",
+     "المخططات المعمارية",
+     "مواعيد التسليم"
+    ],
+    "en": [
+     "Space programme",
+     "Architectural drawings",
+     "Delivery dates"
+    ]
+   }
+  },
+  {
+   "key": "structural",
+   "role": {
+    "ar": "المهندس الإنشائي",
+    "en": "Structural engineer"
+   },
+   "summary": {
+    "ar": "يصمم الأساسات والهيكل ويراجع الحديد قبل الصب.",
+    "en": "Designs foundations and frame, checks rebar before pours."
+   },
+   "owns": {
+    "ar": [
+     "تقرير التربة",
+     "المذكرة الحسابية",
+     "استلام الحديد"
+    ],
+    "en": [
+     "Soil report",
+     "Calculation note",
+     "Rebar inspection"
+    ]
+   }
+  },
+  {
+   "key": "mep",
+   "role": {
+    "ar": "مهندس الكهروميكانيكا",
+    "en": "MEP engineer"
+   },
+   "summary": {
+    "ar": "ينسق الكهرباء والتكييف والسباكة مع الإنشائي.",
+    "en": "Coordinates power, cooling and plumbing with structure."
+   },
+   "owns": {
+    "ar": [
+     "أحمال الكهرباء والتكييف",
+     "مسارات التمديدات"
+    ],
+    "en": [
+     "Power and cooling loads",
+     "Service routes"
+    ]
+   }
+  },
+  {
+   "key": "site",
+   "role": {
+    "ar": "مهندس الموقع",
+    "en": "Site engineer"
+   },
+   "summary": {
+    "ar": "يزور الموقع ويكتب تقرير كل زيارة بالصور.",
+    "en": "Visits the site and reports each visit with photos."
+   },
+   "owns": {
+    "ar": [
+     "تقارير الزيارات",
+     "قائمة الملاحظات",
+     "محضر التسليم"
+    ],
+    "en": [
+     "Visit reports",
+     "Snag list",
+     "Handover record"
+    ]
+   }
+  }
+ ],
+ "styles": [
+  {
+   "key": "najd",
+   "city": "riyadh",
+   "cityName": {
+    "ar": "الرياض",
+    "en": "Riyadh"
+   },
+   "name": {
+    "ar": "العمارة النجدية",
+    "en": "Najdi architecture"
+   },
+   "traits": {
+    "ar": [
+     "شُرَف مثلثة تتوّج السطح",
+     "فتحات مثلثة صغيرة للتهوية",
+     "جدران طينية اللون وأبواب خشب ملوّنة"
+    ],
+    "en": [
+     "Stepped triangular parapets",
+     "Small triangular vents",
+     "Earth-toned walls and painted timber doors"
+    ]
+   },
+   "palette": {
+    "wall": "#cf9563",
+    "side": "#9c6a42",
+    "roof": "#e0b184",
+    "trim": "#f6ead6",
+    "wood": "#6a3d20",
+    "dark": "#3a2314",
+    "accent": "#2f7377"
+   }
+  },
+  {
+   "key": "hejaz",
+   "city": "jeddah",
+   "cityName": {
+    "ar": "جدة",
+    "en": "Jeddah"
+   },
+   "name": {
+    "ar": "العمارة الحجازية الساحلية",
+    "en": "Coastal Hejazi architecture"
+   },
+   "traits": {
+    "ar": [
+     "رواشين خشبية بارزة",
+     "واجهات فاتحة تعكس الشمس",
+     "فتحات تمرّر هواء البحر"
+    ],
+    "en": [
+     "Projecting timber rawasheen",
+     "Pale walls that throw back the sun",
+     "Screens that let the sea breeze through"
+    ]
+   },
+   "palette": {
+    "wall": "#f5efe3",
+    "side": "#cfc3ab",
+    "roof": "#fbf8f0",
+    "trim": "#ffffff",
+    "wood": "#237f7a",
+    "dark": "#12403d",
+    "accent": "#8a5431"
+   }
+  },
+  {
+   "key": "abha",
+   "city": "abha",
+   "cityName": {
+    "ar": "أبها",
+    "en": "Abha"
+   },
+   "name": {
+    "ar": "عمارة مرتفعات أبها",
+    "en": "Abha highlands architecture"
+   },
+   "traits": {
+    "ar": [
+     "رَقَف حجرية بارزة تقي الجدار المطر",
+     "زخارف القَط العسيري الملوّنة",
+     "أطر بيضاء حول الفتحات"
+    ],
+    "en": [
+     "Projecting stone slates that shed rain",
+     "Colourful Al-Qatt Al-Asiri patterns",
+     "White frames around openings"
+    ]
+   },
+   "palette": {
+    "wall": "#d8bd92",
+    "side": "#a98c63",
+    "roof": "#e6d2ae",
+    "trim": "#fdf9ef",
+    "wood": "#7a4526",
+    "dark": "#333a40",
+    "accent": "#d2432f"
+   }
+  },
+  {
+   "key": "ahsa",
+   "city": "ahsa",
+   "cityName": {
+    "ar": "الأحساء",
+    "en": "Al-Ahsa"
+   },
+   "name": {
+    "ar": "عمارة واحات الأحساء",
+    "en": "Al-Ahsa oases architecture"
+   },
+   "traits": {
+    "ar": [
+     "أقواس مدببة في الفتحات والمداخل",
+     "أُطر جصية منقوشة",
+     "جدران سميكة فاتحة تحفظ البرودة"
+    ],
+    "en": [
+     "Pointed arches at openings and entrances",
+     "Carved gypsum frames",
+     "Thick pale walls that stay cool"
+    ]
+   },
+   "palette": {
+    "wall": "#eadfc4",
+    "side": "#bfae87",
+    "roof": "#f4ecd8",
+    "trim": "#fffaee",
+    "wood": "#74492c",
+    "dark": "#43301f",
+    "accent": "#9a7440"
+   }
+  }
+ ],
+ "stacked": {
+  "soil": 0,
+  "arch": 45.900000000000006,
+  "structure": 97.2,
+  "mep": 159.3,
+  "roof": 253.8
+ }
+}

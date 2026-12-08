@@ -1,0 +1,7 @@
+node_modules/
+# local working material: originals, recordings and helper scripts with machine paths
+/photos-in/
+/media/
+/tools/
+.env*
+*.log
